@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>CSCA 数学模拟3</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<style>
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body.window-closed .wrap { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 80px; }
+  header.paper { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+  h1 { font-size: 22px; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .meta { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:14px; }
+  .meta b { color:var(--ink); }
+  .bar { position:sticky; top:0; z-index:20; display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:rgba(248,250,252,.95); backdrop-filter:blur(6px); padding:12px 0; border-bottom:1px solid var(--line); margin:16px 0 8px; }
+  .timer { font-variant-numeric: tabular-nums; font-weight:700; font-size:18px; margin-right:auto; }
+  .timer.warn { color:#b91c1c; }
+  button { font: inherit; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:9px; padding:7px 12px; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.ghost { background:transparent; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .student { display:flex; gap:12px; flex-wrap:wrap; margin:14px 0; }
+  .student input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; min-width:180px; }
+  .q { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0; }
+  .q h3 { margin:0 0 10px; font-size:16px; font-weight:600; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border-radius:10px; cursor:pointer; }
+  .opt:hover { background:#f1f5f9; }
+  .opt.on { background:#eff6ff; outline:1px solid #bfdbfe; }
+  .opt .k { font-weight:700; width:22px; flex:none; }
+  .foot { color:var(--muted); font-size:13px; margin-top:26px; }
+  .gate { position:fixed; inset:0; background:#fff; z-index:50; display:flex; align-items:center; justify-content:center; }
+  .gate .box { width:min(92vw,360px); border:1px solid var(--line); border-radius:14px; padding:22px; text-align:center; }
+  .gate input { width:100%; padding:10px; margin:12px 0; border:1px solid var(--line); border-radius:9px; font:inherit; }
+  .window-gate { z-index:60; }
+  .window-gate .box { width:min(92vw,420px); }
+  .wg-badge { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:1px 10px; font-size:12px; font-weight:600; margin-bottom:10px; }
+  .wg-title { margin:0; font-size:19px; }
+  .wg-times { margin:12px 0 6px; padding:10px 12px; background:var(--bg); border:1px solid var(--line); border-radius:10px; font-size:14px; color:#334155; font-variant-numeric:tabular-nums; }
+  .wg-local { color:#475569; font-size:13px; margin:0 0 10px; font-variant-numeric:tabular-nums; }
+  .wg-count { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; margin:8px 0 14px; color:#0f172a; }
+  .wg-hint { color:var(--muted); font-size:12px; margin:10px 0 0; }
+  .gate button.gate-export { width:100%; padding:10px; }
+  .window-left { display:inline-flex; gap:6px; align-items:center; border:1px solid #fcd34d; background:#fffbeb; color:#92400e; border-radius:999px; padding:3px 10px; font-size:13px; }
+  .window-left b { font-variant-numeric:tabular-nums; }
+  .window-left.warn { border-color:#fca5a5; background:#fef2f2; color:#b91c1c; }
+  .err { color:#b91c1c; font-size:14px; min-height:20px; }
+  .done { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:14px 16px; margin:16px 0; display:none; }
+  .result { display:none; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:16px 0; }
+  .result.show { display:block; }
+  .result h2 { margin:0 0 6px; font-size:18px; }
+  .result-score { font-size:30px; font-weight:800; line-height:1.2; }
+  .result-score small { font-size:15px; font-weight:600; color:var(--muted); }
+  .result-meta { color:var(--muted); font-size:14px; margin-top:4px; }
+  .result-hint { color:var(--muted); font-size:12px; margin-top:8px; }
+  .opt.correct { background:#ecfdf5; outline:1px solid #86efac; }
+  .opt.wrong { background:#fef2f2; outline:1px solid #fca5a5; }
+  .badge { margin-left:auto; flex:none; border:1px solid currentColor; border-radius:6px; padding:0 6px; font-size:11px; line-height:18px; }
+  .badge.ok { color:#047857; }
+  .badge.bad { color:#b91c1c; }
+  .explain { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; font-size:14px; color:#374151; }
+  .explain summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  .q.ok { border-left:4px solid #34d399; }
+  .q.bad { border-left:4px solid #f87171; }
+  /* floating progress panel */
+  .panel { position:fixed; right:16px; bottom:16px; z-index:30; width:216px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 28px rgba(15,23,42,.14); font-size:13px; }
+  .panel-head { display:flex; align-items:center; gap:8px; padding:9px 10px 9px 12px; border-bottom:1px solid var(--line); }
+  .panel-title { font-weight:700; color:#334155; }
+  .panel-timer { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:700; font-size:15px; color:#0f172a; }
+  .panel-timer.warn { color:#b91c1c; }
+  .panel-toggle { border:none; background:transparent; padding:0 2px; font-size:14px; line-height:1; color:#64748b; }
+  .panel-body { padding:10px 12px 12px; }
+  .panel-stats { display:flex; justify-content:space-between; color:#475569; margin-bottom:7px; }
+  .panel-stats b { color:#0f172a; }
+  .panel-bar { height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:9px; }
+  .panel-bar i { display:block; height:100%; width:0; background:#2563eb; border-radius:999px; transition:width .2s ease; }
+  .panel-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; max-height:132px; overflow:auto; }
+  .panel-grid button { padding:0; height:24px; font-size:11px; border-radius:6px; border:1px solid #e2e8f0; background:#fff; color:#64748b; }
+  .panel-grid button.ans { background:#dbeafe; border-color:#bfdbfe; color:#1d4ed8; font-weight:700; }
+  .panel-next { width:100%; margin-top:9px; padding:6px 8px; font-size:12px; }
+  .panel.collapsed { width:auto; }
+  .panel.collapsed .panel-body { display:none; }
+  .panel.collapsed .panel-head { border-bottom:none; }
+  .q.flash { outline:3px solid #93c5fd; outline-offset:3px; }
+  .print-head { display:none; }
+  @media (max-width:640px) { .panel { right:10px; bottom:10px; width:196px; } .panel-grid { grid-template-columns:repeat(5,1fr); } }
+  @media print {
+    @page { size:A4; margin:9mm 9mm 10mm; }
+    body { background:#fff; font-size:10.5pt; line-height:1.32; }
+    .bar, .student, .foot, .gate, .done, .panel, button, input { display:none !important; }
+    .result.show { display:block !important; margin:0 0 3mm; padding:2mm 2.5mm; border:1px solid #111; border-radius:0; break-inside:avoid; }
+    .result h2 { font-size:12pt; margin:0 0 1mm; }
+    .result-score { font-size:17pt; }
+    .result-meta { font-size:8.5pt; }
+    .result-hint { display:none; }
+    .opt.correct, .opt.wrong { outline:none; background:none; }
+    .opt.correct { border:1px solid #111; }
+    .opt.wrong { border:1px dashed #111; }
+    .badge { font-size:7.5pt; line-height:1.2; padding:0 1mm; border:1px solid #111; color:#111; }
+    .explain { display:block; font-size:8.5pt; border-top:1px dotted #999; margin-top:1mm; padding-top:1mm; }
+    .explain summary { display:none; }
+    .q.ok, .q.bad { border-left:none; }
+    .q { break-inside:auto; page-break-inside:auto; }
+    .wrap { max-width:none; padding:0; margin:0; }
+    header.paper { border:none; border-radius:0; border-bottom:1px solid #111; padding:0 0 2.5mm; margin:0 0 1.5mm; }
+    h1 { font-size:15pt; margin:0 0 .8mm; }
+    .sub { font-size:9pt; margin-bottom:.8mm; }
+    .meta { font-size:8.5pt; gap:8mm; }
+    #instructions { font-size:9pt !important; margin:1mm 0 0 !important; }
+    .print-head { display:block; font-size:9pt; margin-top:2mm; color:#111; }
+    .q { break-inside:avoid; page-break-inside:avoid; border:0; border-radius:0; padding:1.6mm 0 1.2mm; margin:0; background:#fff; }
+    .q + .q { border-top:1px dotted #cbd5e1; }
+    .q h3 { display:inline; font-size:10.5pt; margin:0 1.5mm 0 0; }
+    .q .stem { display:inline; }
+    .opt { padding:.35mm 0; gap:2mm; }
+    .opt:hover { background:none; }
+    .opt .k { width:6mm; }
+    a { color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<div class="gate window-gate" id="windowGate" hidden>
+  <div class="box">
+    <div class="wg-badge">严格模拟卷</div>
+    <h3 class="wg-title" id="wgTitle"></h3>
+    <p class="sub" id="wgDesc"></p>
+    <div class="wg-times" id="wgTimes"></div>
+    <div class="wg-local" id="wgLocal" hidden></div>
+    <div class="wg-count" id="wgCount"></div>
+    <button class="primary gate-export" id="gateExport">导出答案</button>
+    <p class="wg-hint">导出功能不受开放时间限制。</p>
+  </div>
+</div>
+<div class="gate" id="gate" hidden>
+  <div class="box">
+    <h3 style="margin:0">需要访问口令</h3>
+    <p class="sub">请输入老师提供的口令</p>
+    <input id="gateInput" type="password" autocomplete="off" />
+    <div class="err" id="gateErr"></div>
+    <button class="primary" id="gateBtn">进入试卷</button>
+  </div>
+</div>
+<div class="wrap">
+  <header class="paper">
+    <h1 id="title"></h1>
+    <div class="sub" id="subtitle"></div>
+    <div class="meta">
+      <span>题数 <b id="count"></b></span>
+      <span id="limitWrap">限时 <b id="limit"></b></span>
+      <span id="windowRangeWrap" hidden>开放 <b id="windowRange"></b></span>
+      <span id="windowLocalWrap" hidden>你的本地时间 <b id="windowLocal"></b></span>
+    </div>
+    <p id="instructions" style="margin:12px 0 0;color:#374151"></p>
+    <div class="print-head">姓名：______________　学号：______________　日期：______________</div>
+  </header>
+
+  <div class="student">
+    <input id="sName" placeholder="姓名" autocomplete="off" />
+    <input id="sId" placeholder="学号 / 班级" autocomplete="off" />
+    <button class="ghost" id="btnLang">EN</button>
+  </div>
+
+  <div class="bar">
+    <span class="timer" id="timer">--:--</span>
+    <span class="window-left" id="windowLeftWrap" hidden>窗口剩余 <b id="windowLeft">--:--</b></span>
+    <button id="btnSubmit" class="primary" hidden>提交并批改</button>
+    <button id="btnPrint">打印 / PDF</button>
+    <button id="btnImport">导入答案</button>
+    <button id="btnExport" class="primary">导出答案</button>
+    <button id="btnClear" class="ghost">清空</button>
+    <input id="fileInput" type="file" accept="application/json" hidden />
+  </div>
+
+  <div class="done" id="done"></div>
+  <div class="result" id="result" hidden></div>
+  <div id="paper"></div>
+
+  <aside class="panel" id="panel" aria-label="答题进度">
+    <div class="panel-head">
+      <span class="panel-title">答题进度</span>
+      <span class="panel-timer" id="panelTimer">--:--</span>
+      <button class="panel-toggle" id="panelToggle" title="收起 / 展开">▾</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-stats"><span>已答 <b id="doneCount">0</b></span><span>未答 <b id="todoCount">0</b></span></div>
+      <div class="panel-bar"><i id="panelProgress"></i></div>
+      <div class="panel-grid" id="panelGrid"></div>
+      <button class="panel-next" id="panelNext">跳到第一道未答</button>
+    </div>
+  </aside>
+  <div class="foot">答案会自动保存在本机浏览器中；换设备时请先导出，再在新设备导入。</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var DATA = {"slug":"16a0gccdb2y6","paperId":"p_april_math","title":"CSCA 数学模拟3","subtitle":"","instructions":"","durationMinutes":60,"passcode":"","showResults":false,"viewWindow":{"start":1796432400000,"end":1796436000000,"timeZone":"Asia/Shanghai"},"questions":[{"id":"apr-001","q":{"zh":"设 $A=\\{1,3,4,6,7\\}$，$B=\\{1,3\\}$，则下列各式中正确的是（ ）","en":"Let $A=\\{1,3,4,6,7\\}$, $B=\\{1,3\\}$ be two sets. Which of the following statements is correct? ( )"},"options":{"A":{"zh":"$A\\in B$","en":"$A\\in B$"},"B":{"zh":"$A\\subseteq B$","en":"$A\\subseteq B$"},"C":{"zh":"$B\\in A$","en":"$B\\in A$"},"D":{"zh":"$B\\subseteq A$","en":"$B\\subseteq A$"}}},{"id":"apr-002","q":{"zh":"设 $A=\\{x\\mid 3\u003cx\u003c5\\}$，$B=\\{x\\mid x>4\\}$，则 $A\\cap B=$（ ）","en":"Let $A=\\{x\\mid 3\u003cx\u003c5\\}$, $B=\\{x\\mid x>4\\}$ be two sets. Then $A\\cap B=$ ( )."},"options":{"A":{"zh":"$\\{x\\mid 3\u003cx\\le 4\\}$","en":"$\\{x\\mid 3\u003cx\\le 4\\}$"},"B":{"zh":"$\\{x\\mid 4\\le x\u003c5\\}$","en":"$\\{x\\mid 4\\le x\u003c5\\}$"},"C":{"zh":"$\\{x\\mid 4\u003cx\u003c5\\}$","en":"$\\{x\\mid 4\u003cx\u003c5\\}$"},"D":{"zh":"$\\{x\\mid 3\u003cx\u003c4\\}$","en":"$\\{x\\mid 3\u003cx\u003c4\\}$"}}},{"id":"apr-003","q":{"zh":"下列点中位于第三象限的是（ ）","en":"Which of the following points lies in the third quadrant? ( )"},"options":{"A":{"zh":"$(1,-2)$","en":"$(1,-2)$"},"B":{"zh":"$(1,2)$","en":"$(1,2)$"},"C":{"zh":"$(-1,-2)$","en":"$(-1,-2)$"},"D":{"zh":"$(-1,2)$","en":"$(-1,2)$"}}},{"id":"apr-004","q":{"zh":"不等式 $x^2-2x-3\\ge 0$ 的解集是（ ）","en":"The solution set of the inequality $x^2-2x-3\\ge 0$ is ( )."},"options":{"A":{"zh":"$(-1,3)$","en":"$(-1,3)$"},"B":{"zh":"$(-\\infty,-1]\\cup[3,+\\infty)$","en":"$(-\\infty,-1]\\cup[3,+\\infty)$"},"C":{"zh":"$(-\\infty,-1)\\cup(3,+\\infty)$","en":"$(-\\infty,-1)\\cup(3,+\\infty)$"},"D":{"zh":"$[-1,3]$","en":"$[-1,3]$"}}},{"id":"apr-005","q":{"zh":"函数 $f(x)=\\sqrt[3]{x}+1$ 的定义域是（ ）","en":"The domain of the function $f(x)=\\sqrt[3]{x}+1$ is ( )."},"options":{"A":{"zh":"$(-\\infty,0]$","en":"$(-\\infty,0]$"},"B":{"zh":"$(-\\infty,+\\infty)$","en":"$(-\\infty,+\\infty)$"},"C":{"zh":"$[1,+\\infty)$","en":"$[1,+\\infty)$"},"D":{"zh":"$[0,+\\infty)$","en":"$[0,+\\infty)$"}}},{"id":"apr-006","q":{"zh":"在平面直角坐标系中，点 $M$ 的横坐标为 $-4$，且到 $x$ 轴的距离为 $5$，则 $M$ 的坐标是（ ）","en":"In the Cartesian plane the abscissa of a point $M$ is $-4$, and its distance to the $x$-axis is $5$. The coordinates of $M$ are ( )."},"options":{"A":{"zh":"$(-4,5)$ 或 $(-4,3)$","en":"$(-4,5)$ or $(-4,3)$"},"B":{"zh":"$(-4,5)$ 或 $(-4,-5)$","en":"$(-4,5)$ or $(-4,-5)$"},"C":{"zh":"$(5,-4)$","en":"$(5,-4)$"},"D":{"zh":"$(-5,-4)$","en":"$(-5,-4)$"}}},{"id":"apr-007","q":{"zh":"$\\sin 120^\\circ=$（ ）","en":"$\\sin 120^\\circ=$ ( )."},"options":{"A":{"zh":"$\\frac{\\sqrt{3}}{2}$","en":"$\\frac{\\sqrt{3}}{2}$"},"B":{"zh":"$-\\frac{\\sqrt{3}}{2}$","en":"$-\\frac{\\sqrt{3}}{2}$"},"C":{"zh":"$-\\frac{1}{2}$","en":"$-\\frac{1}{2}$"},"D":{"zh":"$\\frac{1}{2}$","en":"$\\frac{1}{2}$"}}},{"id":"apr-008","q":{"zh":"下列函数中是奇函数的是（ ）","en":"Which of the following functions is an odd function? ( )"},"options":{"A":{"zh":"$y=\\sqrt[3]{x+2}$","en":"$y=\\sqrt[3]{x+2}$"},"B":{"zh":"$y=x^2+3$","en":"$y=x^2+3$"},"C":{"zh":"$y=x^3+1$","en":"$y=x^3+1$"},"D":{"zh":"$y=-x$","en":"$y=-x$"}}},{"id":"apr-009","q":{"zh":"过点 $A(-1,1)$、$B(2,3)$ 的直线斜率是（ ）","en":"The slope of the straight line passing through $A(-1,1)$ and $B(2,3)$ is ( )."},"options":{"A":{"zh":"$-\\frac{3}{2}$","en":"$-\\frac{3}{2}$"},"B":{"zh":"$-\\frac{2}{3}$","en":"$-\\frac{2}{3}$"},"C":{"zh":"$\\frac{3}{2}$","en":"$\\frac{3}{2}$"},"D":{"zh":"$\\frac{2}{3}$","en":"$\\frac{2}{3}$"}}},{"id":"apr-010","q":{"zh":"函数 $y=10x+3$ 的反函数是（ ）","en":"The inverse function of $y=10x+3$ is ( )."},"options":{"A":{"zh":"$y=\\frac{x+10}{3}$","en":"$y=\\frac{x+10}{3}$"},"B":{"zh":"$y=\\frac{x-10}{3}$","en":"$y=\\frac{x-10}{3}$"},"C":{"zh":"$y=\\frac{x+3}{10}$","en":"$y=\\frac{x+3}{10}$"},"D":{"zh":"$y=\\frac{x-3}{10}$","en":"$y=\\frac{x-3}{10}$"}}},{"id":"apr-011","q":{"zh":"下列函数中在 $(-\\infty,+\\infty)$ 上单调递减的是（ ）","en":"Which of the following functions is decreasing on $(-\\infty,+\\infty)$? ( )"},"options":{"A":{"zh":"$y=-x+5$","en":"$y=-x+5$"},"B":{"zh":"$y=x^3$","en":"$y=x^3$"},"C":{"zh":"$y=x^2+1$","en":"$y=x^2+1$"},"D":{"zh":"$y=-\\frac{1}{x}$","en":"$y=-\\frac{1}{x}$"}}},{"id":"apr-012","q":{"zh":"不等式 $\\frac{2x+1}{x-1}\u003c0$ 的解集是（ ）","en":"The solution set of the inequality $\\dfrac{2x+1}{x-1}\u003c0$ is ( )."},"options":{"A":{"zh":"$\\left(-\\infty,-\\frac{1}{2}\\right]\\cup[1,+\\infty)$","en":"$\\left(-\\infty,-\\frac{1}{2}\\right]\\cup[1,+\\infty)$"},"B":{"zh":"$\\left(-\\frac{1}{2},1\\right)$","en":"$\\left(-\\frac{1}{2},1\\right)$"},"C":{"zh":"$\\left[-\\frac{1}{2},1\\right]$","en":"$\\left[-\\frac{1}{2},1\\right]$"},"D":{"zh":"$\\left(-\\infty,-\\frac{1}{2}\\right)\\cup(1,+\\infty)$","en":"$\\left(-\\infty,-\\frac{1}{2}\\right)\\cup(1,+\\infty)$"}}},{"id":"apr-013","q":{"zh":"若 $-1$，$a$，$15$ 成等差数列，则 $a=$（ ）","en":"If $-1$, $a$, $15$ form an arithmetic sequence, then $a=$ ( )."},"options":{"A":{"zh":"$9$","en":"$9$"},"B":{"zh":"$5$","en":"$5$"},"C":{"zh":"$7$","en":"$7$"},"D":{"zh":"$11$","en":"$11$"}}},{"id":"apr-014","q":{"zh":"若直线 $l$ 的倾斜角为 $60^\\circ$，则 $l$ 的斜率是（ ）","en":"If the angle of inclination of a line $l$ is $60^\\circ$, then the slope of $l$ is ( )."},"options":{"A":{"zh":"$-\\sqrt{3}$","en":"$-\\sqrt{3}$"},"B":{"zh":"$\\frac{\\sqrt{3}}{2}$","en":"$\\frac{\\sqrt{3}}{2}$"},"C":{"zh":"$\\frac{1}{2}$","en":"$\\frac{1}{2}$"},"D":{"zh":"$\\sqrt{3}$","en":"$\\sqrt{3}$"}}},{"id":"apr-015","q":{"zh":"若 $\\{a_n\\}$ 是等差数列，$a_1=1$，$a_2=3$，则 $a_5=$（ ）","en":"If $\\{a_n\\}$ is an arithmetic sequence with $a_1=1$ and $a_2=3$, then $a_5=$ ( )."},"options":{"A":{"zh":"$9$","en":"$9$"},"B":{"zh":"$5$","en":"$5$"},"C":{"zh":"$7$","en":"$7$"},"D":{"zh":"$11$","en":"$11$"}}},{"id":"apr-016","q":{"zh":"若点 $P(x,y)$ 在角 $\\alpha$ 的终边上，且 $P$ 到原点的距离为 $r$（$r\\neq0$），则 $\\cos\\alpha=$（ ）","en":"If a point $P(x,y)$ lies on the terminal side of an angle $\\alpha$, and its distance to the origin is $r$ ($r\\neq0$), then $\\cos\\alpha=$ ( )."},"options":{"A":{"zh":"$\\frac{y}{r}$","en":"$\\frac{y}{r}$"},"B":{"zh":"$\\frac{y}{x}$","en":"$\\frac{y}{x}$"},"C":{"zh":"$\\frac{x}{y}$","en":"$\\frac{x}{y}$"},"D":{"zh":"$\\frac{x}{r}$","en":"$\\frac{x}{r}$"}}},{"id":"apr-017","q":{"zh":"若数列 $\\{a_n\\}$ 的通项为 $a_n=2n-1$，则下列判断正确的是（ ）","en":"If the general term of a sequence $\\{a_n\\}$ is $a_n=2n-1$, which statement is correct? ( )"},"options":{"A":{"zh":"既是等差数列又是等比数列","en":"it is both arithmetic and geometric"},"B":{"zh":"既不是等差数列也不是等比数列","en":"it is neither arithmetic nor geometric"},"C":{"zh":"是等差数列","en":"it is an arithmetic sequence"},"D":{"zh":"是等比数列","en":"it is a geometric sequence"}}},{"id":"apr-018","q":{"zh":"若点 $A(0,3)$ 到 $B(x,-1)$ 的距离为 $5$，则 $x=$（ ）","en":"Suppose the distance from $A(0,3)$ to $B(x,-1)$ is 5. Then $x=$ ( )."},"options":{"A":{"zh":"$\\sqrt{21}$","en":"$\\sqrt{21}$"},"B":{"zh":"$\\pm3$","en":"$\\pm3$"},"C":{"zh":"$3$","en":"$3$"},"D":{"zh":"$-3$","en":"$-3$"}}},{"id":"apr-019","q":{"zh":"若直线 $l$ 的斜率为 $-3$，且经过点 $(1,2)$，则 $l$ 的方程是（ ）","en":"If a line $l$ has slope $-3$ and passes through $(1,2)$, then the equation of $l$ is ( )."},"options":{"A":{"zh":"$3x+y-5=0$","en":"$3x+y-5=0$"},"B":{"zh":"$x+3y-7=0$","en":"$x+3y-7=0$"},"C":{"zh":"$3x+y+1=0$","en":"$3x+y+1=0$"},"D":{"zh":"$x+3y+5=0$","en":"$x+3y+5=0$"}}},{"id":"apr-020","q":{"zh":"若圆的半径为 $3$，圆心为 $(-1,2)$，则该圆的方程是（ ）","en":"Suppose a circle has radius 3 and its centre at $(-1,2)$. The equation of the circle is ( )."},"options":{"A":{"zh":"$x^2+y^2-2x-4y-4=0$","en":"$x^2+y^2-2x-4y-4=0$"},"B":{"zh":"$x^2+y^2+2x+4y-4=0$","en":"$x^2+y^2+2x+4y-4=0$"},"C":{"zh":"$x^2+y^2+2x-4y+4=0$","en":"$x^2+y^2+2x-4y+4=0$"},"D":{"zh":"$x^2+y^2+2x-4y-4=0$","en":"$x^2+y^2+2x-4y-4=0$"}}},{"id":"apr-021","q":{"zh":"若 $\\cos\\alpha=\\frac{2}{3}$，且 $0\u003c\\alpha\u003c\\frac{\\pi}{2}$，则 $\\tan\\alpha=$（ ）","en":"If $\\cos\\alpha=\\frac{2}{3}$ and $0\u003c\\alpha\u003c\\frac{\\pi}{2}$, then $\\tan\\alpha=$ ( )."},"options":{"A":{"zh":"$\\frac{\\sqrt{3}}{3}$","en":"$\\frac{\\sqrt{3}}{3}$"},"B":{"zh":"$-\\frac{\\sqrt{3}}{2}$","en":"$-\\frac{\\sqrt{3}}{2}$"},"C":{"zh":"$\\frac{2\\sqrt{5}}{5}$","en":"$\\frac{2\\sqrt{5}}{5}$"},"D":{"zh":"$\\frac{\\sqrt{5}}{2}$","en":"$\\frac{\\sqrt{5}}{2}$"}}},{"id":"apr-022","q":{"zh":"若 $\\{a_n\\}$ 是等比数列，$a_1=-48$，$a_4=6$，则公比 $q=$（ ）","en":"If $\\{a_n\\}$ is a geometric sequence with $a_1=-48$ and $a_4=6$, then the common ratio is $q=$ ( )."},"options":{"A":{"zh":"$-\\frac{1}{2}$","en":"$-\\frac{1}{2}$"},"B":{"zh":"$-2$","en":"$-2$"},"C":{"zh":"$\\frac{1}{2}$","en":"$\\frac{1}{2}$"},"D":{"zh":"$2$","en":"$2$"}}},{"id":"apr-023","q":{"zh":"若圆经过点 $A(2,2)$，圆心为 $(2,0)$，则该圆的方程是（ ）","en":"If a circle passes through $A(2,2)$ and has centre $(2,0)$, then its equation is ( )."},"options":{"A":{"zh":"$x^2+(y-2)^2=2$","en":"$x^2+(y-2)^2=2$"},"B":{"zh":"$(x-2)^2+y^2=4$","en":"$(x-2)^2+y^2=4$"},"C":{"zh":"$(x-2)^2+y^2=2$","en":"$(x-2)^2+y^2=2$"},"D":{"zh":"$(x-2)^2+(y-2)^2=4$","en":"$(x-2)^2+(y-2)^2=4$"}}},{"id":"apr-024","q":{"zh":"若 $a,b,c$ 为有理数，且 $a>b$，则下列结论正确的是（ ）","en":"If $a,b,c$ are rational numbers and $a>b$, which statement is correct? ( )"},"options":{"A":{"zh":"$a+c>b+c$","en":"$a+c>b+c$"},"B":{"zh":"$\\frac{a}{c}>\\frac{b}{c}$","en":"$\\frac{a}{c}>\\frac{b}{c}$"},"C":{"zh":"$ac>bc$","en":"$ac>bc$"},"D":{"zh":"$a-c\u003cb-c$","en":"$a-c\u003cb-c$"}}},{"id":"apr-025","q":{"zh":"若指数函数 $y=a^x$ 单调递减，则 $a$ 的取值范围是（ ）","en":"If the exponential function $y=a^x$ is monotonic decreasing, then the range of $a$ is ( )."},"options":{"A":{"zh":"$a>0$","en":"$a>0$"},"B":{"zh":"$0\u003ca\u003c1$","en":"$0\u003ca\u003c1$"},"C":{"zh":"$a>1$","en":"$a>1$"},"D":{"zh":"$a\u003c1$","en":"$a\u003c1$"}}},{"id":"apr-026","q":{"zh":"若 $\\sin\\alpha=\\frac{3}{4}$，则 $\\cos 2\\alpha=$（ ）","en":"If $\\sin\\alpha=\\frac{3}{4}$, then $\\cos 2\\alpha=$ ( )."},"options":{"A":{"zh":"$\\frac{7}{16}$","en":"$\\frac{7}{16}$"},"B":{"zh":"$-\\frac{7}{16}$","en":"$-\\frac{7}{16}$"},"C":{"zh":"$\\frac{1}{8}$","en":"$\\frac{1}{8}$"},"D":{"zh":"$-\\frac{1}{8}$","en":"$-\\frac{1}{8}$"}}},{"id":"apr-027","q":{"zh":"直线 $l_1:3x-y+2=0$ 与 $l_2:4x-y+3=0$ 的交点坐标是（ ）","en":"The coordinates of the intersection of $l_1:3x-y+2=0$ and $l_2:4x-y+3=0$ are ( )."},"options":{"A":{"zh":"$(1,-1)$","en":"$(1,-1)$"},"B":{"zh":"$(-1,-1)$","en":"$(-1,-1)$"},"C":{"zh":"$(-1,1)$","en":"$(-1,1)$"},"D":{"zh":"$(1,1)$","en":"$(1,1)$"}}},{"id":"apr-028","q":{"zh":"若双曲线 $\\frac{x^2}{a^2}-\\frac{y^2}{3}=1$（$a>0$）的离心率 $e=2$，则 $a=$（ ）","en":"If the eccentricity of the hyperbola $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{3}=1$ $(a>0)$ is $e=2$, then $a=$ ( )."},"options":{"A":{"zh":"$2$","en":"$2$"},"B":{"zh":"$\\frac{\\sqrt{6}}{2}$","en":"$\\frac{\\sqrt{6}}{2}$"},"C":{"zh":"$\\frac{\\sqrt{5}}{2}$","en":"$\\frac{\\sqrt{5}}{2}$"},"D":{"zh":"$1$","en":"$1$"}}},{"id":"apr-029","q":{"zh":"若数列 $\\{a_n\\}$ 为 $\\frac12,-\\frac14,\\frac18,\\cdots$，则它的通项 $a_n=$（ ）","en":"If a sequence $\\{a_n\\}$ is given by $\\frac12,-\\frac14,\\frac18,\\dots$, its general term is $a_n=$ ( )."},"options":{"A":{"zh":"$\\frac{1}{2^n}$","en":"$\\frac{1}{2^n}$"},"B":{"zh":"$(-1)^{n-1}\\frac{1}{2^n}$","en":"$(-1)^{n-1}\\frac{1}{2^n}$"},"C":{"zh":"$\\frac{1}{2^{n-1}}$","en":"$\\frac{1}{2^{n-1}}$"},"D":{"zh":"$(-1)^n\\frac{1}{2^n}$","en":"$(-1)^n\\frac{1}{2^n}$"}}},{"id":"apr-030","q":{"zh":"$(\\log_3 27)(\\log_4 16)=$（ ）","en":"$(\\log_3 27)(\\log_4 16)=$ ( )."},"options":{"A":{"zh":"$\\frac{1}{6}$","en":"$\\frac{1}{6}$"},"B":{"zh":"$\\frac{2}{3}$","en":"$\\frac{2}{3}$"},"C":{"zh":"$6$","en":"$6$"},"D":{"zh":"$5$","en":"$5$"}}},{"id":"apr-031","q":{"zh":"函数 $y=\\cos 5x+4$ 的最小值是（ ）","en":"The minimum value of $y=\\cos 5x+4$ is ( )."},"options":{"A":{"zh":"$5$","en":"$5$"},"B":{"zh":"$3$","en":"$3$"},"C":{"zh":"$4$","en":"$4$"},"D":{"zh":"$2$","en":"$2$"}}},{"id":"apr-032","q":{"zh":"若抛物线 $y=ax^2$ 经过点 $(1,2)$，则 $a=$（ ）","en":"If the parabola $y=ax^2$ passes through the point $(1,2)$, then $a=$ ( )."},"options":{"A":{"zh":"$-\\frac{1}{2}$","en":"$-\\frac{1}{2}$"},"B":{"zh":"$2$","en":"$2$"},"C":{"zh":"$\\frac{1}{2}$","en":"$\\frac{1}{2}$"},"D":{"zh":"$1$","en":"$1$"}}},{"id":"apr-033","q":{"zh":"下列直线中与 $-2x+y-2=0$ 垂直的是（ ）","en":"Which of the following lines is perpendicular to $-2x+y-2=0$? ( )"},"options":{"A":{"zh":"$2x+y-2=0$","en":"$2x+y-2=0$"},"B":{"zh":"$x+2y-2=0$","en":"$x+2y-2=0$"},"C":{"zh":"$x+y-2=0$","en":"$x+y-2=0$"},"D":{"zh":"$-x+2y-2=0$","en":"$-x+2y-2=0$"}}},{"id":"apr-034","q":{"zh":"已知 $\\cos\\alpha=-\\frac12$，$\\alpha\\in\\left(\\frac{\\pi}{2},\\pi\\right)$，则 $\\sin\\frac{\\alpha}{2}$ 的值是（ ）","en":"Given $\\cos\\alpha=-\\frac12$ and $\\alpha\\in\\left(\\frac{\\pi}{2},\\pi\\right)$, the value of $\\sin\\frac{\\alpha}{2}$ is ( )."},"options":{"A":{"zh":"$\\frac{1}{2}$","en":"$\\frac{1}{2}$"},"B":{"zh":"$-\\frac{\\sqrt{3}}{2}$","en":"$-\\frac{\\sqrt{3}}{2}$"},"C":{"zh":"$\\frac{\\sqrt{3}}{2}$","en":"$\\frac{\\sqrt{3}}{2}$"},"D":{"zh":"$-\\frac{1}{2}$","en":"$-\\frac{1}{2}$"}}},{"id":"apr-035","q":{"zh":"$\\cos 75^\\circ=$（ ）","en":"$\\cos 75^\\circ=$ ( )."},"options":{"A":{"zh":"$-\\frac{\\sqrt{6}+\\sqrt{2}}{4}$","en":"$-\\frac{\\sqrt{6}+\\sqrt{2}}{4}$"},"B":{"zh":"$\\frac{\\sqrt{2}-\\sqrt{6}}{4}$","en":"$\\frac{\\sqrt{2}-\\sqrt{6}}{4}$"},"C":{"zh":"$\\frac{\\sqrt{6}+\\sqrt{2}}{4}$","en":"$\\frac{\\sqrt{6}+\\sqrt{2}}{4}$"},"D":{"zh":"$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$","en":"$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$"}}},{"id":"apr-036","q":{"zh":"若函数 $y=f(x)$ 的定义域为 $(-1,0)$，则 $y=f(x^2-1)$ 的定义域是（ ）","en":"If $y=f(x)$ has domain $(-1,0)$, then the domain of $y=f(x^2-1)$ is ( )."},"options":{"A":{"zh":"$[-1,1]$","en":"$[-1,1]$"},"B":{"zh":"$(-1,1)$","en":"$(-1,1)$"},"C":{"zh":"$(-1,0)\\cup(0,1)$","en":"$(-1,0)\\cup(0,1)$"},"D":{"zh":"$(-1,0)$","en":"$(-1,0)$"}}},{"id":"apr-037","q":{"zh":"若 $\\cos\\alpha=-\\frac{7}{25}$，且 $\\frac{\\pi}{2}\u003c\\alpha\u003c\\pi$，则 $\\cos\\frac{\\alpha}{2}=$（ ）","en":"If $\\cos\\alpha=-\\frac{7}{25}$ and $\\frac{\\pi}{2}\u003c\\alpha\u003c\\pi$, then $\\cos\\frac{\\alpha}{2}=$ ( )."},"options":{"A":{"zh":"$-\\frac{4}{5}$","en":"$-\\frac{4}{5}$"},"B":{"zh":"$\\frac{4}{5}$","en":"$\\frac{4}{5}$"},"C":{"zh":"$\\frac{3}{5}$","en":"$\\frac{3}{5}$"},"D":{"zh":"$-\\frac{3}{5}$","en":"$-\\frac{3}{5}$"}}},{"id":"apr-038","q":{"zh":"下列等式正确的是（ ）","en":"Which of the following equations is correct? ( )"},"options":{"A":{"zh":"$\\cos\\left(\\frac{\\pi}{2}+\\alpha\\right)=\\sin\\alpha$","en":"$\\cos\\left(\\frac{\\pi}{2}+\\alpha\\right)=\\sin\\alpha$"},"B":{"zh":"$\\sin\\left(\\frac{\\pi}{2}+\\alpha\\right)=\\cos\\alpha$","en":"$\\sin\\left(\\frac{\\pi}{2}+\\alpha\\right)=\\cos\\alpha$"},"C":{"zh":"$\\cos(\\pi+\\alpha)=\\cos\\alpha$","en":"$\\cos(\\pi+\\alpha)=\\cos\\alpha$"},"D":{"zh":"$\\sin(\\pi+\\alpha)=\\sin\\alpha$","en":"$\\sin(\\pi+\\alpha)=\\sin\\alpha$"}}},{"id":"apr-039","q":{"zh":"函数 $y=2\\tan\\left(3x+\\frac{\\pi}{4}\\right)$ 的最小正周期是（ ）","en":"The minimum positive period of $y=2\\tan\\left(3x+\\frac{\\pi}{4}\\right)$ is ( )."},"options":{"A":{"zh":"$\\frac{\\pi}{3}$","en":"$\\frac{\\pi}{3}$"},"B":{"zh":"$2\\pi$","en":"$2\\pi$"},"C":{"zh":"$\\frac{\\pi}{4}$","en":"$\\frac{\\pi}{4}$"},"D":{"zh":"$\\pi$","en":"$\\pi$"}}},{"id":"apr-040","q":{"zh":"若椭圆 $C$ 的中心在原点，焦点在 $y$ 轴上，两焦点之间的距离为 $4$，离心率为 $\\frac23$，则 $C$ 的方程是（ ）","en":"An ellipse $C$ is centred at the origin with foci on the $y$-axis, the distance between the two foci is 4, and the eccentricity is $\\frac23$. The equation of $C$ is ( )."},"options":{"A":{"zh":"$\\frac{x^2}{9}+\\frac{y^2}{5}=1$","en":"$\\frac{x^2}{9}+\\frac{y^2}{5}=1$"},"B":{"zh":"$\\frac{x^2}{8}+\\frac{y^2}{12}=1$","en":"$\\frac{x^2}{8}+\\frac{y^2}{12}=1$"},"C":{"zh":"$\\frac{x^2}{5}+\\frac{y^2}{9}=1$","en":"$\\frac{x^2}{5}+\\frac{y^2}{9}=1$"},"D":{"zh":"$\\frac{x^2}{12}+\\frac{y^2}{8}=1$","en":"$\\frac{x^2}{12}+\\frac{y^2}{8}=1$"}}},{"id":"apr-041","q":{"zh":"若数列 $\\{a_n\\}$ 满足 $a_n=(-1)^n2a_{n-1}$（$n\\ge2$），且 $a_1=\\frac13$，则 $a_4=$（ ）","en":"If $\\{a_n\\}$ satisfies $a_n=(-1)^n2a_{n-1}$ $(n\\ge2)$ and $a_1=\\frac13$, then $a_4=$ ( )."},"options":{"A":{"zh":"$-\\frac{16}{3}$","en":"$-\\frac{16}{3}$"},"B":{"zh":"$-\\frac{8}{3}$","en":"$-\\frac{8}{3}$"},"C":{"zh":"$\\frac{16}{3}$","en":"$\\frac{16}{3}$"},"D":{"zh":"$\\frac{8}{3}$","en":"$\\frac{8}{3}$"}}},{"id":"apr-042","q":{"zh":"函数 $y=\\frac{1}{\\lg|x-5|}$ 的定义域是（ ）","en":"The domain of $y=\\dfrac{1}{\\lg|x-5|}$ is ( )."},"options":{"A":{"zh":"$(-\\infty,4)\\cup(4,5)\\cup(5,6)\\cup(6,+\\infty)$","en":"$(-\\infty,4)\\cup(4,5)\\cup(5,6)\\cup(6,+\\infty)$"},"B":{"zh":"$(-\\infty,4)\\cup(4,+\\infty)$","en":"$(-\\infty,4)\\cup(4,+\\infty)$"},"C":{"zh":"$(-\\infty,5)\\cup(5,6)\\cup(6,+\\infty)$","en":"$(-\\infty,5)\\cup(5,6)\\cup(6,+\\infty)$"},"D":{"zh":"$(-\\infty,5)\\cup(5,+\\infty)$","en":"$(-\\infty,5)\\cup(5,+\\infty)$"}}},{"id":"apr-043","q":{"zh":"若椭圆 $C$ 与 $\\frac{x^2}{4}+\\frac{y^2}{9}=1$ 有相同的焦点，且短轴长为 $4\\sqrt5$，则 $C$ 的方程是（ ）","en":"An ellipse $C$ has the same foci as $\\frac{x^2}{4}+\\frac{y^2}{9}=1$ and its minor axis has length $4\\sqrt5$. The equation of $C$ is ( )."},"options":{"A":{"zh":"$\\frac{x^2}{20}+\\frac{y^2}{25}=1$","en":"$\\frac{x^2}{20}+\\frac{y^2}{25}=1$"},"B":{"zh":"$\\frac{x^2}{25}+\\frac{y^2}{20}=1$","en":"$\\frac{x^2}{25}+\\frac{y^2}{20}=1$"},"C":{"zh":"$\\frac{x^2}{20}+\\frac{y^2}{45}=1$","en":"$\\frac{x^2}{20}+\\frac{y^2}{45}=1$"},"D":{"zh":"$\\frac{x^2}{80}+\\frac{y^2}{85}=1$","en":"$\\frac{x^2}{80}+\\frac{y^2}{85}=1$"}}},{"id":"apr-044","q":{"zh":"$ABCD$ 是正方形，$E$ 为 $CD$ 的中点。已知 $\\overrightarrow{AB}=\\vec a$，$\\overrightarrow{AD}=\\vec b$，则 $\\overrightarrow{BE}=$（ ）","en":"$ABCD$ is a square and $E$ is the midpoint of $CD$. Given $\\overrightarrow{AB}=\\vec a$ and $\\overrightarrow{AD}=\\vec b$, the vector $\\overrightarrow{BE}=$ ( )."},"options":{"A":{"zh":"$\\vec a-\\frac12\\vec b$","en":"$\\vec a-\\frac12\\vec b$"},"B":{"zh":"$\\vec b-\\frac12\\vec a$","en":"$\\vec b-\\frac12\\vec a$"},"C":{"zh":"$\\vec a+\\frac12\\vec b$","en":"$\\vec a+\\frac12\\vec b$"},"D":{"zh":"$\\vec b+\\frac12\\vec a$","en":"$\\vec b+\\frac12\\vec a$"}}},{"id":"apr-045","q":{"zh":"等比数列 $\\{a_n\\}$ 的前 $n$ 项和为 $S_n$，且 $2S_n=3a_{n+1}-3$（$n=1,2,\\cdots$），则 $S_n=$（ ）","en":"The sum of the first $n$ terms of a geometric sequence $\\{a_n\\}$ is $S_n$, and $2S_n=3a_{n+1}-3$ for $n=1,2,\\dots$. Then $S_n=$ ( )."},"options":{"A":{"zh":"$\\frac32\\left(\\frac53\\right)^n-\\frac32$","en":"$\\frac32\\left(\\frac53\\right)^n-\\frac32$"},"B":{"zh":"$\\frac23\\left(\\frac53\\right)^n-\\frac23$","en":"$\\frac23\\left(\\frac53\\right)^n-\\frac23$"},"C":{"zh":"$\\frac32\\left(\\frac35\\right)^n-\\frac32$","en":"$\\frac32\\left(\\frac35\\right)^n-\\frac32$"},"D":{"zh":"$\\frac23\\left(\\frac35\\right)^n-\\frac23$","en":"$\\frac23\\left(\\frac35\\right)^n-\\frac23$"}}},{"id":"apr-046","q":{"zh":"若复数 $z$ 满足 $(z-2i)(2-i)=5$，则 $z=$（ ）","en":"If $z$ satisfies $(z-2i)(2-i)=5$, then $z=$ ( )."},"options":{"A":{"zh":"$2+3i$","en":"$2+3i$"},"B":{"zh":"$2-3i$","en":"$2-3i$"},"C":{"zh":"$3-2i$","en":"$3-2i$"},"D":{"zh":"$3+2i$","en":"$3+2i$"}}},{"id":"apr-047","q":{"zh":"若数列 $\\{a_n\\}$ 的前 $n$ 项和 $S_n=\\frac23a_n+\\frac13$，则通项 $a_n=$（ ）","en":"If the sum of the first $n$ terms of a sequence $\\{a_n\\}$ is $S_n=\\frac23a_n+\\frac13$, then the general term is $a_n=$ ( )."},"options":{"A":{"zh":"$\\left(\\frac12\\right)^{n-1}$","en":"$\\left(\\frac12\\right)^{n-1}$"},"B":{"zh":"$(-2)^{n-1}$","en":"$(-2)^{n-1}$"},"C":{"zh":"$(-2)^n$","en":"$(-2)^n$"},"D":{"zh":"$\\left(-\\frac12\\right)^{n-1}$","en":"$\\left(-\\frac12\\right)^{n-1}$"}}},{"id":"apr-048","q":{"zh":"不透明袋中有 12 个形状相同的球，分红、黑、黄、绿四色。小红随机摸出一个球，摸到红球的概率是 $\\frac13$，摸到黄球或绿球的概率是 $\\frac{5}{12}$，摸到黑球或黄球的概率也是 $\\frac{5}{12}$，则摸到黄球、黑球、绿球的概率分别是（ ）","en":"There are 12 balls of identical shape in an opaque bag, coloured red, black, yellow and green. Xiaohong draws one at random. The probability of drawing a red ball is $\\frac13$, of drawing a yellow or green ball is $\\frac{5}{12}$, and of drawing a black or yellow ball is also $\\frac{5}{12}$. The probabilities of drawing a yellow ball, a black ball and a green ball are respectively ( )."},"options":{"A":{"zh":"$\\frac{1}{6},\\frac{1}{4},\\frac{1}{4}$","en":"$\\frac{1}{6},\\frac{1}{4},\\frac{1}{4}$"},"B":{"zh":"$\\frac{1}{3},\\frac{1}{4},\\frac{1}{6}$","en":"$\\frac{1}{3},\\frac{1}{4},\\frac{1}{6}$"},"C":{"zh":"$\\frac{1}{4},\\frac{1}{5},\\frac{1}{6}$","en":"$\\frac{1}{4},\\frac{1}{5},\\frac{1}{6}$"},"D":{"zh":"$\\frac{1}{5},\\frac{1}{4},\\frac{1}{6}$","en":"$\\frac{1}{5},\\frac{1}{4},\\frac{1}{6}$"}}}]};
+  var KEY = 'csca-exam-' + DATA.slug;
+  var state = { answers: {}, name: '', sid: '', startedAt: 0, submittedAt: 0, locked: false, lang: 'zh' };
+  var saveTimer = null;
+
+  function validWindow() {
+    var w = DATA.viewWindow;
+    return Boolean(w) && isFinite(w.start) && isFinite(w.end) && w.start < w.end;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        state = Object.assign(state, s);
+      }
+    } catch (e) {}
+    if (validWindow()) {
+      // 旧缓存或开窗前打开过：计时从窗口开放时重新开始
+      if (state.startedAt && state.startedAt < DATA.viewWindow.start) state.startedAt = 0;
+    } else if (!state.startedAt) {
+      state.startedAt = Date.now();
+    }
+  }
+  function persist() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }, 150);
+  }
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtDT(ms) {
+    var d = new Date(ms);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtLong(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    var d = Math.floor(sec / 86400);
+    var h = Math.floor((sec % 86400) / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    if (d > 0) return d + ' 天 ' + h + ' 小时';
+    if (h > 0) return h + ' 小时 ' + m + ' 分';
+    return fmt(sec);
+  }
+  var ZONE_NAMES = {
+    'Asia/Shanghai': '北京时间', 'Asia/Chongqing': '北京时间', 'Asia/Harbin': '北京时间',
+    'Asia/Hong_Kong': '香港时间', 'Asia/Macau': '澳门时间', 'Asia/Taipei': '台北时间',
+    'Asia/Tokyo': '日本时间', 'Asia/Seoul': '韩国时间', 'Asia/Singapore': '新加坡时间',
+    'Europe/London': '伦敦时间', 'Europe/Paris': '巴黎时间', 'Europe/Berlin': '柏林时间',
+    'America/New_York': '纽约时间', 'America/Chicago': '芝加哥时间', 'America/Denver': '丹佛时间',
+    'America/Los_Angeles': '洛杉矶时间', 'Australia/Sydney': '悉尼时间', 'Pacific/Auckland': '奥克兰时间'
+  };
+  function myZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
+  }
+  function zoneName(zone) { return zone ? (ZONE_NAMES[zone] || zone) : ''; }
+  function zoneOffset(ms, zone) {
+    if (!zone) return '';
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'shortOffset' }).formatToParts(new Date(ms));
+      for (var i = 0; i < parts.length; i += 1) if (parts[i].type === 'timeZoneName') return parts[i].value;
+    } catch (e) {}
+    return '';
+  }
+  function fmtDTZ(ms, zone) {
+    if (!zone) return fmtDT(ms);
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date(ms));
+      var out = {};
+      for (var i = 0; i < parts.length; i += 1) out[parts[i].type] = parts[i].value;
+      return out.year + '-' + out.month + '-' + out.day + ' ' + (out.hour === '24' ? '00' : out.hour) + ':' + out.minute;
+    } catch (e) { return fmtDT(ms); }
+  }
+  function windowText() {
+    var w = DATA.viewWindow;
+    var zone = w.timeZone || '';
+    var teacher = fmtDTZ(w.start, zone) + ' — ' + fmtDTZ(w.end, zone);
+    var suffix = '';
+    if (zone) {
+      var off = zoneOffset(w.start, zone);
+      suffix = '（' + zoneName(zone) + (off ? ' ' + off : '') + '）';
+    }
+    var local = fmtDT(w.start) + ' — ' + fmtDT(w.end);
+    var mine = myZone();
+    return {
+      teacher: teacher + suffix,
+      local: local + (mine ? '（' + mine + '）' : ''),
+      localDiffers: local !== teacher
+    };
+  }
+  function windowPhase() {
+    if (!validWindow()) return 'open';
+    var now = Date.now();
+    if (now < DATA.viewWindow.start) return 'early';
+    if (now >= DATA.viewWindow.end) return 'ended';
+    return 'open';
+  }
+  function updateWindowGate() {
+    var gate = document.getElementById('windowGate');
+    var leftWrap = document.getElementById('windowLeftWrap');
+    if (!validWindow()) {
+      gate.hidden = true;
+      document.body.classList.remove('window-closed');
+      return;
+    }
+    var phase = windowPhase();
+    var open = phase === 'open';
+    gate.hidden = open;
+    document.body.classList.toggle('window-closed', !open);
+    leftWrap.hidden = !open;
+    if (!open) {
+      var wt = windowText();
+      document.getElementById('wgTimes').textContent = '开放时间：' + wt.teacher;
+      var wgLocal = document.getElementById('wgLocal');
+      wgLocal.hidden = !wt.localDiffers;
+      if (wt.localDiffers) wgLocal.textContent = '你的本地时间：' + wt.local;
+      if (phase === 'early') {
+        document.getElementById('wgTitle').textContent = '模拟卷尚未开放';
+        document.getElementById('wgDesc').textContent = '本卷只在上述时间段内开放查看和作答。';
+        document.getElementById('wgCount').textContent =
+          '距开放 ' + fmtLong((DATA.viewWindow.start - Date.now()) / 1000);
+      } else {
+        document.getElementById('wgTitle').textContent = '本卷已关闭';
+        if (state.startedAt && !state.locked) {
+          state.locked = true;
+          state.submittedAt = Date.now();
+          persist();
+        }
+        document.getElementById('wgDesc').textContent = state.locked
+          ? '已到关闭时间，试卷不再显示；答案已锁定，请导出交给老师。'
+          : '已到关闭时间，试卷不再显示。请导出已作答的答案交给老师。';
+        document.getElementById('wgCount').textContent = '';
+      }
+      return;
+    }
+    var left = Math.max(0, Math.ceil((DATA.viewWindow.end - Date.now()) / 1000));
+    document.getElementById('windowLeft').textContent = fmt(left);
+    leftWrap.classList.toggle('warn', left <= 300);
+    if (!state.startedAt) {
+      state.startedAt = Date.now();
+      persist();
+    }
+  }
+  function txt(v) { return typeof v === 'string' ? v : (v[state.lang] || v.zh || v.en || ''); }
+  function renderMath(root) {
+    if (window.renderMathInElement) {
+      window.renderMathInElement(root, { delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ], throwOnError: false });
+    }
+  }
+
+  function render() {
+    document.getElementById('title').textContent = DATA.title;
+    document.getElementById('subtitle').textContent = DATA.subtitle || '';
+    document.getElementById('instructions').textContent = DATA.instructions || '';
+    document.getElementById('count').textContent = String(DATA.questions.length);
+    if (DATA.durationMinutes) {
+      document.getElementById('limit').textContent = DATA.durationMinutes + ' 分钟';
+    } else {
+      document.getElementById('limitWrap').style.display = 'none';
+    }
+    if (validWindow()) {
+      var wt = windowText();
+      document.getElementById('windowRangeWrap').hidden = false;
+      document.getElementById('windowRange').textContent = wt.teacher;
+      document.getElementById('windowLocalWrap').hidden = !wt.localDiffers;
+      if (wt.localDiffers) document.getElementById('windowLocal').textContent = wt.local;
+    }
+
+    var graded = Boolean(DATA.showResults && state.locked && state.submittedAt);
+    var host = document.getElementById('paper');
+    host.innerHTML = '';
+    DATA.questions.forEach(function (q, i) {
+      var chosen = state.answers[q.id] || null;
+      var box = document.createElement('section');
+      box.className = 'q' + (graded ? (chosen === q.correct ? ' ok' : ' bad') : '');
+      box.setAttribute('data-index', String(i));
+      var h = document.createElement('h3');
+      h.textContent = (i + 1) + '.';
+      box.appendChild(h);
+      var stem = document.createElement('div');
+      stem.className = 'stem';
+      stem.textContent = txt(q.q);
+      box.appendChild(stem);
+      ['A', 'B', 'C', 'D'].forEach(function (K) {
+        if (!q.options[K]) return;
+        var row = document.createElement('div');
+        var cls = 'opt' + (chosen === K ? ' on' : '');
+        if (graded && K === q.correct) cls += ' correct';
+        else if (graded && chosen === K) cls += ' wrong';
+        row.className = cls;
+        row.setAttribute('data-q', q.id);
+        row.setAttribute('data-k', K);
+        var k = document.createElement('span'); k.className = 'k'; k.textContent = K + '.';
+        var v = document.createElement('span'); v.textContent = txt(q.options[K]);
+        row.appendChild(k); row.appendChild(v);
+        if (graded && K === q.correct) {
+          var okBadge = document.createElement('span');
+          okBadge.className = 'badge ok';
+          okBadge.textContent = '正确答案';
+          row.appendChild(okBadge);
+        }
+        if (graded && chosen === K) {
+          var pick = document.createElement('span');
+          pick.className = 'badge ' + (K === q.correct ? 'ok' : 'bad');
+          pick.textContent = K === q.correct ? '你的选择 ✓' : '你的选择 ✗';
+          row.appendChild(pick);
+        }
+        row.addEventListener('click', function () {
+          if (state.locked) return;
+          state.answers[q.id] = (state.answers[q.id] === K ? null : K);
+          persist();
+          render();
+        });
+        box.appendChild(row);
+      });
+      if (graded && q.explanation) {
+        var det = document.createElement('details');
+        det.className = 'explain';
+        det.open = true;
+        var sum = document.createElement('summary');
+        sum.textContent = '解析';
+        var body = document.createElement('div');
+        body.textContent = txt(q.explanation);
+        det.appendChild(sum); det.appendChild(body);
+        box.appendChild(det);
+      }
+      host.appendChild(box);
+    });
+    renderMath(host);
+    document.getElementById('sName').value = state.name || '';
+    document.getElementById('sId').value = state.sid || '';
+    document.getElementById('btnSubmit').hidden = !DATA.showResults || graded;
+    renderResult(graded);
+    renderPanel();
+  }
+
+  function buildPanelGrid() {
+    var grid = document.getElementById('panelGrid');
+    if (grid.childElementCount === DATA.questions.length) return;
+    grid.innerHTML = '';
+    DATA.questions.forEach(function (q, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = String(i + 1);
+      b.addEventListener('click', function () { jumpToQuestion(i); });
+      grid.appendChild(b);
+    });
+  }
+  function jumpToQuestion(i) {
+    var el = document.querySelector('.q[data-index="' + i + '"]');
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1200);
+  }
+  function renderPanel() {
+    var total = DATA.questions.length;
+    var done = 0;
+    DATA.questions.forEach(function (q) { if (state.answers[q.id]) done += 1; });
+    document.getElementById('doneCount').textContent = String(done);
+    document.getElementById('todoCount').textContent = String(total - done);
+    document.getElementById('panelProgress').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+    buildPanelGrid();
+    var grid = document.getElementById('panelGrid');
+    for (var i = 0; i < grid.children.length; i += 1) {
+      grid.children[i].className = state.answers[DATA.questions[i].id] ? 'ans' : '';
+    }
+    document.getElementById('panelNext').disabled = done >= total;
+  }
+
+  function fmtDuration(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m <= 0) return s + ' 秒';
+    return m + ' 分 ' + (s < 10 ? '0' : '') + s + ' 秒';
+  }
+
+  function renderResult(graded) {
+    var el = document.getElementById('result');
+    if (!graded) {
+      el.hidden = true;
+      el.className = 'result';
+      el.innerHTML = '';
+      return;
+    }
+    var total = DATA.questions.length;
+    var correct = 0, unanswered = 0;
+    DATA.questions.forEach(function (q) {
+      var chosen = state.answers[q.id] || null;
+      if (!chosen) unanswered += 1;
+      if (chosen && chosen === q.correct) correct += 1;
+    });
+    var pct = total ? Math.round((correct / total) * 100) : 0;
+    var seconds = (state.submittedAt - state.startedAt) / 1000;
+    el.innerHTML = '';
+    el.hidden = false;
+    el.className = 'result show';
+
+    var h = document.createElement('h2');
+    h.textContent = '批改结果';
+    el.appendChild(h);
+
+    var score = document.createElement('div');
+    score.className = 'result-score';
+    score.appendChild(document.createTextNode(correct + ' / ' + total + ' '));
+    var small = document.createElement('small');
+    small.textContent = '题正确';
+    score.appendChild(small);
+    el.appendChild(score);
+
+    var meta = document.createElement('div');
+    meta.className = 'result-meta';
+    meta.textContent = '正确率 ' + pct + '% · 用时 ' + fmtDuration(seconds) + ' · 未作答 ' + unanswered + ' 题';
+    el.appendChild(meta);
+
+    var who = document.createElement('div');
+    who.className = 'result-meta';
+    who.textContent = (state.name || '未填写姓名') + (state.sid ? '（' + state.sid + '）' : '') +
+      ' · 提交于 ' + new Date(state.submittedAt).toLocaleString();
+    el.appendChild(who);
+
+    var hint = document.createElement('div');
+    hint.className = 'result-hint';
+    hint.textContent = '需要纸质版时，点击“打印 / PDF”，批改结果和解析会一起打印。';
+    el.appendChild(hint);
+  }
+
+  function submitPaper() {
+    if (!DATA.showResults || state.locked) return;
+    var unanswered = 0;
+    DATA.questions.forEach(function (q) { if (!state.answers[q.id]) unanswered += 1; });
+    if (unanswered > 0 && !confirm('还有 ' + unanswered + ' 题未作答，确定提交吗？提交后不能修改答案。')) return;
+    state.locked = true;
+    state.submittedAt = Date.now();
+    persist();
+    render();
+    var el = document.getElementById('result');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function tick() {
+    updateWindowGate();
+    var panelTimer = document.getElementById('panelTimer');
+    var timerEl = document.getElementById('timer');
+    if (!state.startedAt) {
+      timerEl.textContent = '--:--';
+      panelTimer.textContent = '--:--';
+      return;
+    }
+    if (state.locked && state.submittedAt) {
+      var stopped = fmt((state.submittedAt - state.startedAt) / 1000);
+      timerEl.textContent = stopped;
+      panelTimer.textContent = stopped;
+      return;
+    }
+    if (!DATA.durationMinutes) {
+      var used = fmt((Date.now() - state.startedAt) / 1000);
+      timerEl.textContent = used;
+      panelTimer.textContent = used;
+      return;
+    }
+    var left = DATA.durationMinutes * 60 - (Date.now() - state.startedAt) / 1000;
+    timerEl.textContent = fmt(left);
+    panelTimer.textContent = fmt(left);
+    var warn = left <= 300;
+    if (warn) timerEl.classList.add('warn');
+    panelTimer.classList.toggle('warn', warn);
+    if (left <= 0 && !state.locked) {
+      state.locked = true; state.submittedAt = Date.now(); persist();
+      if (DATA.showResults) {
+        render();
+        var result = document.getElementById('result');
+        if (result) result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        var done = document.getElementById('done');
+        done.style.display = 'block';
+        done.textContent = '时间到，答案已锁定。请点击“导出答案”交给老师。';
+      }
+    }
+  }
+
+  document.getElementById('sName').addEventListener('input', function (e) { state.name = e.target.value; persist(); });
+  document.getElementById('sId').addEventListener('input', function (e) { state.sid = e.target.value; persist(); });
+
+  document.getElementById('btnClear').addEventListener('click', function () {
+    if (!confirm(state.locked ? '重新作答会清除本次批改结果，确定继续？' : '确定清空所有已选答案？')) return;
+    state.answers = {}; state.locked = false; state.submittedAt = 0;
+    document.getElementById('done').style.display = 'none';
+    persist(); render();
+  });
+
+  document.getElementById('panelToggle').addEventListener('click', function () {
+    var panel = document.getElementById('panel');
+    panel.classList.toggle('collapsed');
+    this.textContent = panel.classList.contains('collapsed') ? '▸' : '▾';
+  });
+  document.getElementById('panelNext').addEventListener('click', function () {
+    for (var i = 0; i < DATA.questions.length; i += 1) {
+      if (!state.answers[DATA.questions[i].id]) { jumpToQuestion(i); return; }
+    }
+  });
+
+  document.getElementById('btnSubmit').addEventListener('click', submitPaper);
+  document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+
+  function exportAnswers() {
+    var ended = state.submittedAt || Date.now();
+    var out = {
+      paperId: DATA.paperId,
+      slug: DATA.slug,
+      student: { name: state.name || '', id: state.sid || '' },
+      answers: DATA.questions.map(function (q) { return { problemId: q.id, selected: state.answers[q.id] || null }; }),
+      startedAt: state.startedAt,
+      submittedAt: ended,
+      durationSeconds: state.startedAt ? Math.round((ended - state.startedAt) / 1000) : 0
+    };
+    var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'answers-' + DATA.slug + '-' + (state.name || 'student') + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  document.getElementById('btnExport').addEventListener('click', exportAnswers);
+  document.getElementById('gateExport').addEventListener('click', exportAnswers);
+
+  document.getElementById('btnImport').addEventListener('click', function () { document.getElementById('fileInput').click(); });
+  document.getElementById('fileInput').addEventListener('change', function (e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        if (state.locked) { alert('本卷已提交，不能导入答案。如需重做请先点“清空”。'); e.target.value = ''; return; }
+        var obj = JSON.parse(String(reader.result));
+        if (obj.paperId && obj.paperId !== DATA.paperId) {
+          if (!confirm('这份答案属于另一份试卷，仍要导入吗？')) return;
+        }
+        var map = {};
+        (obj.answers || []).forEach(function (a) { if (a.selected) map[a.problemId] = a.selected; });
+        state.answers = map;
+        if (obj.student) { state.name = obj.student.name || state.name; state.sid = obj.student.id || state.sid; }
+        persist(); render();
+      } catch (err) { alert('文件格式不正确'); }
+    };
+    reader.readAsText(f);
+    e.target.value = '';
+  });
+
+  document.getElementById('btnLang').addEventListener('click', function () {
+    state.lang = state.lang === 'zh' ? 'en' : 'zh';
+    document.getElementById('btnLang').textContent = state.lang === 'zh' ? 'EN' : '中文';
+    persist(); render();
+  });
+
+  function boot() {
+    load();
+    document.getElementById('btnLang').textContent = state.lang === 'zh' ? 'EN' : '中文';
+    if (DATA.passcode) {
+      var gate = document.getElementById('gate');
+      gate.hidden = false;
+      document.getElementById('gateBtn').addEventListener('click', function () {
+        if (document.getElementById('gateInput').value === DATA.passcode) {
+          gate.hidden = true;
+        } else {
+          document.getElementById('gateErr').textContent = '口令不正确';
+        }
+      });
+    }
+    render();
+    tick();
+    setInterval(tick, 1000);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
